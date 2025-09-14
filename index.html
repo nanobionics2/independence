@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Independence Lab — Pré-inscrição | Master Program & Módulos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{ color-scheme: dark; }
+    body{ font-family: 'Inter', sans-serif; background:#0a0d14; color:white; }
+    .glass{ backdrop-filter: blur(10px); background-color: rgba(255,255,255,0.05); }
+    .grad-bg{
+      background:
+        radial-gradient(1200px 600px at 70% -20%, rgba(56,189,248,0.25), transparent),
+        radial-gradient(900px 500px at 20% -10%, rgba(244,63,94,0.25), transparent),
+        linear-gradient(180deg,#0b0f17,#0a0d14 60%,#070a0f);
+    }
+    .checkbox:checked{ background: linear-gradient(135deg,#34d399,#22d3ee); border-color: transparent; }
+    .brand-gradient{ background-image: linear-gradient(135deg, #34d399, #22d3ee, #60a5fa); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  </style>
+</head>
+<body class="grad-bg">
+<header class="sticky top-0 z-40 border-b border-white/10 bg-[#0a0d14]/70 backdrop-blur">
+  <div class="mx-auto max-w-6xl flex justify-between px-4 py-4">
+    <div class="flex items-center gap-3">
+      <div class="h-9 w-9 grid place-items-center rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-400 text-black font-bold">IL</div>
+      <div>
+        <div class="text-sm uppercase text-white/60">Independence Lab</div>
+        <div class="text-xs text-white/40">Master Program & Módulos</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="text-center py-16">
+  <h1 class="text-4xl font-extrabold">A educação que <span class="brand-gradient">supera as universidades</span> e forma <span class="brand-gradient">donos do futuro</span></h1>
+  <p class="mt-4 max-w-2xl mx-auto text-white/70">Pré-inscreva-se no Master Program em Independência 5.0 ou selecione módulos individuais em Energia, Saúde, Patrimônio, Alimentação, Habitação, Direito & Segurança, Economia e Independência Intelectual & Territorial.</p>
+</section>
+
+<section class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-8 px-4 pb-20">
+  <!-- Catálogo -->
+  <div class="space-y-5 overflow-y-auto max-h-[600px] pr-2" id="catalog"></div>
+
+  <!-- Formulário -->
+  <div class="lg:sticky lg:top-24">
+    <div class="glass rounded-3xl p-6 border border-white/10">
+      <h3 class="text-xl font-semibold">Receba o dossiê completo</h3>
+      <div class="mt-4 rounded-xl border border-white/10 bg-black/20 p-4">
+        <div class="flex justify-between text-sm text-white/70">
+          <span>Módulos selecionados</span><span id="selectedCount">0</span>
+        </div>
+        <div id="selectedTags" class="mt-2 flex flex-wrap gap-2"></div>
+      </div>
+      <form id="leadForm" class="mt-4 space-y-3">
+        <input id="name" placeholder="Nome completo" class="w-full rounded-xl border border-white/15 bg-black/30 px-3 py-2">
+        <input id="email" placeholder="E-mail" class="w-full rounded-xl border border-white/15 bg-black/30 px-3 py-2">
+        <input id="whats" placeholder="WhatsApp" class="w-full rounded-xl border border-white/15 bg-black/30 px-3 py-2">
+        <input id="country" placeholder="País / Região" class="w-full rounded-xl border border-white/15 bg-black/30 px-3 py-2">
+        <div id="error" class="hidden text-sm text-rose-300"></div>
+        <button type="submit" class="w-full rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-400 py-3 font-semibold text-black">Quero receber informações</button>
+        <div id="success" class="hidden mt-2 text-emerald-300">✅ Solicitação recebida</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-white/10 py-8 text-center text-xs text-white/50">© <span id="year"></span> Independence Lab</footer>
+
+<script>
+const CATALOG=[
+ {title:"Master Program — Independência 5.0",desc:"Formação integral em todas as áreas",courses:["Master Program Completo"],color:"emerald"},
+ {title:"Energia de Independência",desc:"Autonomia energética e redes locais",courses:["Economia da Energia 5.0","Tecnologias Descentralizadoras de Energia"],color:"yellow"},
+ {title:"Saúde de Independência",desc:"Biotecnologia pessoal e Hospital 5.0",courses:["Economia das Doenças","Administração das Doenças","Hospital 5.0"],color:"rose"},
+ {title:"Patrimônio de Independência",desc:"Blindagem patrimonial antissistêmica",courses:["Blindagem Patrimonial","Cripto & Bitcoin","Imóveis Móveis"],color:"teal"},
+ {title:"Alimentação de Independência",desc:"Agricultura urbana e proteínas cultivadas",courses:["Economia da Alimentação 5.0","Autossuficiência Alimentar"],color:"lime"},
+ {title:"Habitação de Independência",desc:"Casas dobráveis e arquitetura resiliente",courses:["Economia da Habitação 5.0","Casas Dobráveis"],color:"sky"},
+ {title:"Direito & Segurança",desc:"Direito Anti-Contenda, Tecnologias Anticrimes",courses:["Direito Anti-Contenda","Tecnologias Anticrimes","Neurodireito"],color:"purple"},
+ {title:"Economia de Independência",desc:"Neuroeconomia, Vetores, Estado Online",courses:["Economia Anti-Assimétrica","Estado Online","Neuroeconomia"],color:"amber"},
+ {title:"Intelectual & Territorial",desc:"Educação criadora e territórios digitais",courses:["Educação Criadora","Territórios Digitais"],color:"gray"}
+];
+const selected=new Map();
+function renderCatalog(){const c=document.getElementById("catalog");c.innerHTML="";CATALOG.forEach(block=>{const wrap=document.createElement("div");wrap.className="glass rounded-2xl border border-white/10";const h=document.createElement("div");h.className="px-5 py-3 border-b border-white/10";h.innerHTML=`<h3 class='font-semibold'>${block.title}</h3><p class='text-xs text-white/60'>${block.desc}</p>`;const b=document.createElement("div");b.className="p-4 grid gap-2";block.courses.forEach(course=>{const l=document.createElement("label");l.className="flex items-center gap-2 cursor-pointer";l.innerHTML=`<input type='checkbox' class='checkbox h-4 w-4'><span>${course}</span>`;const cb=l.querySelector("input");cb.checked=!!selected.get(course);cb.addEventListener("change",()=>{selected.set(course,cb.checked);updateSel();});b.appendChild(l);});wrap.appendChild(h);wrap.appendChild(b);c.appendChild(wrap);});}
+function updateSel(){const tags=document.getElementById("selectedTags");tags.innerHTML="";const items=Array.from(selected.entries()).filter(([k,v])=>v).map(([k])=>k);document.getElementById("selectedCount").textContent=items.length;items.forEach(s=>{const sp=document.createElement("span");sp.className="px-2 py-1 bg-white/10 rounded-full text-xs";sp.textContent=s;tags.appendChild(sp);});}
+renderCatalog();updateSel();
+document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("leadForm").addEventListener("submit",e=>{e.preventDefault();document.getElementById("success").classList.remove("hidden");});
+</script>
+</body>
+</html>
